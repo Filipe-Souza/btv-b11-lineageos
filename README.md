@@ -364,5 +364,19 @@ taken, which is why there are two variants.
 
 ## Credits
 
-LineageOS; danielhuici / iFlashed for the X96 Air P2 port; MrArtemSid for the H96 Max X3 tree it is
-based on; Khadas for the Linux Amlogic USB tools; MindTheGapps.
+- [LineageOS](https://lineageos.org/) ([source](https://github.com/LineageOS)): the operating system this port runs.
+- [danielhuici](https://github.com/danielhuici), posting on XDA as [iFlashed](https://xdaforums.com/m/iflashed.6487599/): the
+  [LineageOS 22.2 for X96 Air P2](https://xdaforums.com/t/rom-15-unofficial-s905x3-lineageos-22-2-for-x96-air.4792319/)
+  build this port is made from, with its
+  [device tree](https://github.com/danielhuici/android_device_shenzhen_amedia_x96air_p2) and
+  [kernel](https://github.com/danielhuici/android_kernel_amlogic_linux-4.9).
+- [MrArtemSid](https://github.com/MrArtemSid): the
+  [H96 Max X3 device tree](https://github.com/MrArtemSid/android_device_haochuangyi_h96_max_x3) and kernel that the
+  X96 Air P2 build credits as its base.
+- [TheMuppets](https://github.com/TheMuppets): the Amlogic vendor blobs
+  ([proprietary_vendor_amlogic](https://github.com/TheMuppets/proprietary_vendor_amlogic)) credited by the X96 Air P2 build.
+- Amlogic / droidlogic: the kernel, bootloader and hardware support code underneath all of the above.
+- [Khadas](https://github.com/khadas): the Linux Amlogic USB tools in [khadas/utils](https://github.com/khadas/utils)
+  (`update`, `aml_image_v2_packer`, `flash-tool`) used by every USB script here.
+- [MindTheGapps](https://github.com/MindTheGapps): the Google apps packages; the Android TV variant
+  [15.0.0-arm-ATV](https://github.com/MindTheGapps/15.0.0-arm-ATV) is the one that works on this build.
