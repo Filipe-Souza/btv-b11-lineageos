@@ -53,3 +53,32 @@ The 720p output is the display's limit, not the ROM's: the connected screen adve
 above 720p60 / 1360x768 (`/sys/class/amhdmitx/amhdmitx0/disp_cap`). 1080p and 4K output are untested.
 
 Twitch was paused in the background (170 MB resident) during the first sample.
+
+## 4K run
+
+Measured 2026-12-04 over a root ADB shell with the box on a Samsung 4K TV, while Jellyfin for
+Android TV played a 4K file over Ethernet. One 30-second sample.
+
+| Metric | Value |
+|---|---|
+| Source video | 3840x2160, HEVC, 24 fps |
+| Decoders | `OMX.amlogic.hevc.decoder.awesome2` (hardware), kernel `amvdec_h265`; audio `c2.android.aac.decoder` (software) |
+| HDMI output | `2160p60hz`, 4:2:0 8-bit, SDR; UI rendered at 1920x1080 |
+| Frames decoded in the sample | 724 (24.1 fps) |
+| Dropped frames / decode errors / hardware errors | 0 / 0 / 0 |
+| Stream bitrate (Ethernet receive) | about 5.8 Mbit/s |
+| CPU busy, all 4 cores | 25% |
+| CPU frequency | mostly 1.0 to 1.6 GHz, time-weighted mean about 1.27 GHz |
+| GPU (Mali) | 285 MHz, 0% utilisation |
+| SoC temperature | 44.6 to 44.9 C |
+| RAM available | about 800 MB of 1,985,644 kB; about 34 MB of zram swap in use |
+| Load average (1/5/15 min) | 3.01 / 2.97 / 2.19 |
+
+Per-process CPU over 5 seconds (percent of one core): `org.jellyfin.androidtv` 40.4,
+`media.swcodec` 17.2, `surfaceflinger` 12.8, `media.codec` 7.8, `android.hardware.audio.service` 7.8,
+`audioserver` 5.0, `[vdec-core]` 3.4, graphics composer 3.0.
+
+The TV advertises modes up to 2160p60 and 1080p120. Cached background processes were limited to 2
+at the time (`max_cached_processes=2`), which is why more memory is free than in the 720p run. The
+file is a light 4K encode; high-bitrate 4K, HDR and Dolby Vision were not tested. The lower
+temperature is not evidence that 4K runs cooler: uptime and room conditions differed.

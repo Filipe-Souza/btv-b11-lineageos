@@ -23,7 +23,7 @@ the box, and **the one-pass burn has not been tested on a box yet**.
 
 | Area | State | Notes |
 |---|---|---|
-| Boot, recovery, home screen | Works | LineageOS TV launcher, 1280x720 UI |
+| Boot, recovery, home screen | Works | LineageOS TV launcher; UI rendered at 1080p |
 | RAM | Works | 1,985,644 kB reported after the device tree fix |
 | Ethernet (internal 100 Mb PHY) | Works | after the device tree fix |
 | Internal storage | Works | 11 GB `/data` |
@@ -35,29 +35,36 @@ the box, and **the one-pass burn has not been tested on a box yet**.
 | USB keyboard | Works, with Android shortcuts | recovery: arrows/Enter. System: Back = Win+Backspace or Win+Left, Home = Win+Enter, Win+H or Alt+Esc. Plain Esc and Alt+Tab do nothing. Had no effect inside the setup wizard |
 | USB device mode (ADB over the A-to-A cable) | **Broken** | in recovery and in the system; USB burning mode in u-boot works |
 | HDMI audio | Works | confirmed by the owner during playback; PCM 48 kHz stereo |
-| Hardware video decoding (H.264) | Works | `OMX.amlogic.avc.decoder` in use during Jellyfin playback; see `docs/baseline-performance.md` |
+| Hardware video decoding (H.264, HEVC) | Works | 4K HEVC and H.264 played with no dropped frames; see `docs/baseline-performance.md` |
+| 4K output | Works | 2160p60 SDR on a Samsung TV; HDR not tested |
+| HDMI-CEC | Works | a Samsung TV remote controls the box through Anynet+; the box adds no measurable delay |
 | Stock IR remote, other codecs, DRM level | Not tested | |
 | Root over ADB | Works | Settings → System → Developer options → **Rooted debugging**, then `adb root` |
 | Root for apps (Magisk) | Installed by the owner | Magisk 31.1 active (`/debug_ramdisk/magisk`); the patched boot image keeps both copies of the B11 device tree |
 
 ## Performance baseline
 
-One video (1918x802 H.264, 24 fps, about 2.7 Mbit/s) played in Jellyfin for Android TV over
-Ethernet, with sound on HDMI. Single run on the reference box; details in `docs/baseline-performance.md`.
+Video played in Jellyfin for Android TV over Ethernet, with sound on HDMI. Two single runs on the
+reference box, on two different screens; details in `docs/baseline-performance.md`.
 
-| Metric | Value |
-|---|---|
-| Video decode | hardware (`OMX.amlogic.avc.decoder`, kernel `ammvdec_h264`) |
-| Dropped frames / decode errors | 0 / 0 over 6,894 frames |
-| Audio | software AAC to PCM 48 kHz stereo over HDMI |
-| CPU busy, all 4 cores (30 s) | 24%, about one core's worth |
-| CPU frequency | mostly 1.0 to 1.4 GHz of a 1.908 GHz maximum |
-| GPU | 0% utilisation at 285 MHz |
-| SoC temperature | 48 to 50 C, no throttling |
-| RAM available | about 412 MB of 1.98 GB, with about 150 MB of the 256 MB zram swap in use |
-| HDMI output | 720p60, the limit of the test display; higher modes untested |
+| Metric | 720p display | 4K TV |
+|---|---|---|
+| Source video | 1918x802 H.264, 24 fps, about 2.7 Mbit/s | 3840x2160 HEVC, 24 fps, about 5.8 Mbit/s |
+| Video decode | hardware (`OMX.amlogic.avc.decoder`, kernel `ammvdec_h264`) | hardware (`OMX.amlogic.hevc.decoder`, kernel `amvdec_h265`) |
+| HDMI output | 720p60 (that display's limit) | 2160p60, 4:2:0 8-bit, SDR |
+| Dropped frames / decode errors | 0 / 0 over 6,894 frames | 0 / 0; 724 frames in 30 s (24.1 fps) |
+| Audio | software AAC to PCM 48 kHz stereo | same |
+| CPU busy, all 4 cores (30 s) | 24% | 25% |
+| CPU frequency (time-weighted, 1.908 GHz maximum) | about 1.19 GHz | about 1.27 GHz |
+| GPU | 0% utilisation at 285 MHz | 0% utilisation at 285 MHz |
+| SoC temperature | 48 to 50 C | 44.6 to 44.9 C |
+| RAM available | about 412 MB of 1.98 GB | about 800 MB |
 
-Memory is the tight resource on this box, not CPU.
+Resolution barely costs CPU because decoding is done in hardware; about one core's worth is busy in
+both cases. The menus are rendered at 1080p and scaled; only the video plane is native 4K. The extra
+free memory in the 4K run comes from limiting cached background processes to 2 on that day
+(`device_config put activity_manager max_cached_processes 2`), not from the display. Memory is the
+tight resource on this box, not CPU. HDR, Dolby Vision and high-bitrate 4K were not tested.
 
 ## Launcher benchmark
 
@@ -407,7 +414,7 @@ taken, which is why there are two variants.
 - Burn the one-pass image to a box and confirm it boots.
 - USB device mode (`dwc2_a` is `controller-type = <3>` (OTG) in the ROM tree, `disabled` on stock).
 - Test restoring the stock backup.
-- Remote control, codecs other than H.264, output above 720p, Widevine level, Magisk.
+- Stock IR remote, HDR and Dolby Vision, high-bitrate 4K, Widevine level.
 
 ## Credits
 
