@@ -59,6 +59,52 @@ Ethernet, with sound on HDMI. Single run on the reference box; details in `docs/
 
 Memory is the tight resource on this box, not CPU.
 
+## Launcher benchmark
+
+Five alternative Android TV launchers were installed on the reference box and measured against the
+stock LineageOS TV launcher (2026-12-03, LineageOS 22.2, 720p display, default home screens, no
+customisation). CPU is percent of one core; the box has four.
+
+| Launcher | Source | Cold start | Memory (PSS) | Idle CPU | CPU while navigating | Frames while navigating |
+|---|---|---|---|---|---|---|
+| LineageOS TV launcher (stock) | part of the ROM | 0.58 s | 81 MB | 0.5% | 32% | median 21 ms, 90th pct 34 ms, 9.9% janky |
+| [Arc Launcher](https://github.com/meddouribadis/arclauncher/) 1.3.0 | open source (GPL-3.0) | 0.75–1.0 s | 112 MB | 0.1% | 18% | not measurable |
+| [FLauncher](https://github.com/osrosal/flauncher) 2025.07.001 | open source (GPL-3.0) | 0.65 s | 76 MB | 6% | 60% | not measurable |
+| [Projectivy Launcher](https://github.com/spocky/miproja1) 4.74 | closed source, freemium | 1.0–1.1 s | 67 MB | 55% | 68% | median 27 ms, 90th pct 40 ms, 7.6% janky |
+| [LeanbackOnFire](https://github.com/tsynik/LeanbackLauncher) 1.63 | source available | 1.2–1.3 s | 99 MB | 59% | 29% | median 34 ms, 90th pct 38 ms, 1.6% janky |
+| [aLauncher](https://github.com/4v3ngR/aLauncher) 0.0.4 | open source (GPL-3.0), unmaintained | 1.3 s | 84 MB | 54% | 59% | not measurable |
+
+What stands out:
+
+- **Idle CPU separates them.** Projectivy, LeanbackOnFire and aLauncher keep drawing while nothing
+  is happening (about 50 to 60 frames per second on the render thread for the first two), which
+  holds roughly half a core busy for as long as the home screen is shown. Whether a setting stops
+  this was not explored.
+- **Arc Launcher** has no idle load and the lowest CPU while navigating, with the highest memory.
+- **FLauncher** is the fastest alternative to start and the lightest in memory among those that idle properly.
+- The stock launcher is the lightest overall but has no wallpaper or customisation.
+
+How it was measured (`analysis/bench_launchers.py`, plus a second pass by hand):
+
+- **Cold start:** `am start -S -W` three times (median), cross-checked with the system's
+  `Displayed` log line. The two methods agree within about 0.25 s; a range is shown where they
+  differ. The stock launcher can only be timed from the log line, because Android restarts the
+  home app by itself.
+- **Memory:** `TOTAL PSS` from `dumpsys meminfo <package>` after 48 s on the home screen.
+- **Idle CPU:** process CPU time over 15 s after the same settle time.
+- **Navigation:** 36 injected D-pad presses over about 13 s; CPU time of the launcher's processes
+  and `dumpsys gfxinfo` frame statistics. Arc, FLauncher and aLauncher are Flutter apps that
+  render outside Android's frame counter, so they have no frame statistics.
+
+Limits: one box, one to three runs per figure, launchers installed side by side, default layouts.
+Projectivy was measured after its welcome flow, with notification access not granted and usage
+reporting declined. `nielsvanvelzen/tv-launcher` was left out because it has no released APK.
+
+During the first attempt the box rebooted by itself while the script was flushing file caches
+(`echo 3 > /proc/sys/vm/drop_caches`) between runs under memory pressure. No kernel log survived,
+so the cause is unconfirmed; the script no longer does that, and two later passes of about
+20 minutes in total completed without incident.
+
 ## Hardware
 
 Read from the stock firmware over ADB and from the backup.
@@ -194,7 +240,8 @@ scripts/       env.sh, setup-tools.sh, fetch-upstream.sh, build-b11.sh, patch_dt
                watch-usb.py, backup-partitions.sh, flash-usb.sh, install-b11-firmware.sh,
                make-burn-image.sh, burn-image.sh, sdat2img.py, super_replace.py
 fix-package/   recovery package sources and build.sh
-analysis/      fdt_diff.py (dtb property diff), aml_bl33_extract.py (unpack u-boot's main stage)
+analysis/      fdt_diff.py (dtb property diff), aml_bl33_extract.py (unpack u-boot's main stage),
+               bench_launchers.py (the launcher benchmark)
 docs/          IMAGE-README.md (the note that ships with the shareable burn image),
                usb-flash-session.log (every USB command sent to the reference box),
                baseline-performance.md (CPU, memory, temperature during video playback)
