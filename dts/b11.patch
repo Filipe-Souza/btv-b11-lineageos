@@ -1,0 +1,45 @@
+--- x96air_p2-rom.dts	2026-12-03 20:15:45.677334831 -0300
++++ b11.dts	2026-12-03 20:15:45.680850027 -0300
+@@ -392,11 +392,11 @@
+ 		clock-names = "ethclk81";
+ 		pll_val = <0x9c0040a 0x927e0000 0xac5f49e5>;
+ 		analog_val = <0x20200000 0xc000 0x23>;
+-		pinctrl-names = "external_eth_pins";
+-		pinctrl-0 = <0x11>;
+-		mc_val = <0x1621>;
+-		internal_phy = <0x00>;
+-		rst_pin-gpios = <0x12 0x10 0x01>;
++		pinctrl-names = "internal_eth_pins", "internal_gpio_pins";
++		pinctrl-0 = <0xc6>;
++		pinctrl-1 = <0xc7>;
++		mc_val = <0x4be04>;
++		internal_phy = <0x01>;
+ 		phandle = <0x98>;
+ 	};
+ 
+@@ -2482,14 +2482,14 @@
+ 		emmc {
+ 			pinname = "emmc";
+ 			ocr_avail = <0x200080>;
+-			tx_delay = <0x13>;
++			tx_delay = <0x00>;
+ 			co_phase = <0x03>;
+ 			max_req_size = <0x20000>;
+ 			gpio_dat3 = <0x12 0x1d 0x00>;
+ 			hw_reset = <0x12 0x26 0x00>;
+ 			card_type = <0x01>;
+ 			caps = "MMC_CAP_8_BIT_DATA", "MMC_CAP_MMC_HIGHSPEED", "MMC_CAP_SD_HIGHSPEED", "MMC_CAP_NONREMOVABLE", "MMC_CAP_HW_RESET", "MMC_CAP_ERASE", "MMC_CAP_CMD23", "MMC_CAP_DRIVER_TYPE_D";
+-			caps2 = "MMC_CAP2_HS200", "MMC_CAP2_HS400";
++			caps2 = "MMC_CAP2_HS200";
+ 			f_min = <0x61a80>;
+ 			f_max = <0xbebc200>;
+ 		};
+@@ -3282,7 +3282,7 @@
+ 
+ 	memory@00000000 {
+ 		device_type = "memory";
+-		linux,usable-memory = <0x00 0x00 0x00 0xed800000>;
++		linux,usable-memory = <0x00 0x00 0x00 0x80000000>;
+ 	};
+ 
+ 	reserved-memory {

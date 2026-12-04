@@ -1,0 +1,321 @@
+$ update identify 7
+AmlUsbIdentifyHost
+This firmware version is 0-7-0-16-0-0-0
+$ update bulkcmd echo 12345
+AmlUsbBulkCmd[echo 12345]
+[AmlUsbRom]Inf:bulkInReply success
+$ update mwrite meson1.dtb mem dtb normal
+file size is 0x16b25
+AmlUsbTplCmd = download mem dtb normal 0x16B25 rettemp = 1 buffer = download mem dtb normal 0x16B25
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x16b25B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update bulkcmd disk_initial 0
+AmlUsbBulkCmd[disk_initial 0]
+[AmlUsbRom]Inf:bulkInReply success
+$ update partition _aml_dtb meson1.dtb
+file size is 0x16b25
+AmlUsbTplCmd = download store _aml_dtb normal 0x16B25 rettemp = 1 buffer = download store _aml_dtb normal 0x16B25
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x16b25B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition boot boot.PARTITION normal
+file size is 0x1000000
+AmlUsbTplCmd = download store boot normal 0x1000000 rettemp = 1 buffer = download store boot normal 0x1000000
+AmlUsbReadStatus retusb = 1
+Downloading....
+[ 25%/    4MB]
+[ 50%/    8MB]
+[ 75%/   12MB]
+[100%/   16MB]
+[update]Cost time 1Sec            
+[update]Transfer size 0x1000000B(16MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition dtbo dtbo.PARTITION normal
+file size is 0x200000
+AmlUsbTplCmd = download store dtbo normal 0x200000 rettemp = 1 buffer = download store dtbo normal 0x200000
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x200000B(2MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition logo logo.PARTITION normal
+file size is 0xdfb60
+AmlUsbTplCmd = download store logo normal 0xDFB60 rettemp = 1 buffer = download store logo normal 0xDFB60
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0xdfb60B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition recovery recovery.PARTITION normal
+file size is 0x1800000
+AmlUsbTplCmd = download store recovery normal 0x1800000 rettemp = 1 buffer = download store recovery normal 0x1800000
+AmlUsbReadStatus retusb = 1
+Downloading....
+[ 16%/    4MB]
+[ 32%/    7MB]
+[ 48%/   11MB]
+[ 64%/   15MB]
+[ 80%/   19MB]
+[ 96%/   23MB]
+[update]Cost time 3Sec            
+[update]Transfer size 0x1800000B(24MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition super super.PARTITION normal
+file size is 0x1258
+AmlUsbTplCmd = download store super normal 0x1258 rettemp = 1 buffer = download store super normal 0x1258
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x1258B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition vbmeta vbmeta.PARTITION normal
+file size is 0x2000
+AmlUsbTplCmd = download store vbmeta normal 0x2000 rettemp = 1 buffer = download store vbmeta normal 0x2000
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x2000B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition misc misc.PARTITION normal
+file size is 0x200
+AmlUsbTplCmd = download store misc normal 0x200 rettemp = 1 buffer = download store misc normal 0x200
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x200B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update bulkcmd setenv upgrade_step 1
+AmlUsbBulkCmd[setenv upgrade_step 1]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd save
+AmlUsbBulkCmd[save]
+[AmlUsbRom]Inf:bulkInReply success
+=== stage B 19:08:17
+$ bulkcmd echo 12345
+AmlUsbBulkCmd[echo 12345]
+[AmlUsbRom]Inf:bulkInReply success
+$ bulkcmd bootloader_is_old
+AmlUsbBulkCmd[bootloader_is_old]
+[AmlUsbRom]Inf:bulkInReply success
+$ bulkcmd erase_bootloader
+AmlUsbBulkCmd[erase_bootloader]
+[AmlUsbRom]Inf:bulkInReply success
+$ bulkcmd reset
+AmlUsbBulkCmd[reset]
+[AmlUsbRom]Err:return len=0 < strLenBusy 11
+[AmlUsbRom]Inf:bulkInReply 
+ERR: AmlUsbBulkCmd failed!
+$ update rreg 4 0xff800228
+[update]Total tansfer size 0x4
+
+FF800228: a0f83180 
+$ update write <project>/lineage-x96air/unpacked/DDR.USB 0xfffa0000 0x10000
+..
+Transfer Complete! total size is 65536 Bytes
+$ update run 0xfffa0000
+[update]Run at Addr fffa0000
+AmlUsbRunBinCode:ram_addr=fffa0000
+$ update identify 7
+AmlUsbIdentifyHost
+This firmware version is 0-0-1-8-0-1-0
+$ update bl2_boot <project>/lineage-x96air/unpacked/DDR.USB
+[LUSB][AMLC]dataSize=16384, offset=65536, seq 0
+[LUSB]requestType=0
+[LUSB]before wait sum
+[LUSB]check sum OKAY
+[LUSB][AMLC]dataSize=49152, offset=393216, seq 1
+[LUSB]requestType=0
+[LUSB]before wait sum
+[LUSB]check sum OKAY
+[LUSB][AMLC]dataSize=16384, offset=229376, seq 2
+[LUSB]requestType=0
+[LUSB]before wait sum
+[LUSB]check sum OKAY
+[LUSB][AMLC]dataSize=49152, offset=180224, seq 3
+[LUSB]requestType=0
+[LUSB]before wait sum
+[LUSB]check sum OKAY
+[LUSB][AMLC]dataSize=16384, offset=65536, seq 4
+[LUSB]requestType=0
+[LUSB]before wait sum
+[LUSB]check sum OKAY
+[LUSB][AMLC]dataSize=1227632, offset=81920, seq 5
+[LUSB]requestType=0
+[LUSB]before wait sum
+[LUSB]check sum OKAY
+[LUSB]BL2 END, waiting TPL plug-in...
+$ update identify 7
+AmlUsbIdentifyHost
+This firmware version is 0-7-0-16-0-0-0
+$ update bulkcmd echo 12345
+AmlUsbBulkCmd[echo 12345]
+[AmlUsbRom]Inf:bulkInReply success
+$ update mwrite meson1.dtb mem dtb normal
+file size is 0x16b25
+AmlUsbTplCmd = download mem dtb normal 0x16B25 rettemp = 1 buffer = download mem dtb normal 0x16B25
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x16b25B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update bulkcmd disk_initial 0
+AmlUsbBulkCmd[disk_initial 0]
+[AmlUsbRom]Inf:bulkInReply success
+$ update partition _aml_dtb meson1.dtb
+file size is 0x16b25
+AmlUsbTplCmd = download store _aml_dtb normal 0x16B25 rettemp = 1 buffer = download store _aml_dtb normal 0x16B25
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x16b25B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition bootloader DDR.USB
+file size is 0x13fb70
+AmlUsbTplCmd = download store bootloader normal 0x13FB70 rettemp = 1 buffer = download store bootloader normal 0x13FB70
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x13fb70B(1MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition misc misc.PARTITION normal
+file size is 0x200
+AmlUsbTplCmd = download store misc normal 0x200 rettemp = 1 buffer = download store misc normal 0x200
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x200B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update bulkcmd env default -a
+AmlUsbBulkCmd[env default -a]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv preboot "run bcb_cmd; run factory_reset_poweroff_protect;run upgrade_check;run init_display;run storeargs;run upgrade_key;run recovery_key;bcb uboot-command;run switch_bootmode;"
+AmlUsbBulkCmd[setenv preboot "run bcb_cmd; run factory_reset_poweroff_protect;ru upgrade_check;run init_display;run storeargs;run upgrade_key;run recovery_key;bcb uboot-command;run switch_bootmode;"rotect;run upgrade_check;run init_display;run storeargs;run upgrade_key;run recovery_key;bcb uboot-command;run switch_bootmode;"]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv upgrade_step 2
+AmlUsbBulkCmd[setenv upgrade_step 2]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd saveenv
+AmlUsbBulkCmd[saveenv]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv pb1 "run bcb_cmd"
+AmlUsbBulkCmd[setenv pb1 "run bcb_cmd"]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv pb2 "run factory_reset_poweroff_protect"
+AmlUsbBulkCmd[setenv pb2 "run factory_reset_poweroff_protect"]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv pb3 "run upgrade_check;run init_display"
+AmlUsbBulkCmd[setenv pb3 "run upgrade_check;run init_display"]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv pb4 "run storeargs;run upgrade_key"
+AmlUsbBulkCmd[setenv pb4 "run storeargs;run upgrade_key"]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv pb5 "run recovery_key;bcb uboot-command"
+AmlUsbBulkCmd[setenv pb5 "run recovery_key;bcb uboot-command"]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv pb6 "run switch_bootmode"
+AmlUsbBulkCmd[setenv pb6 "run switch_bootmode"]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv preboot "run pb1;run pb2;run pb3;run pb4"
+AmlUsbBulkCmd[setenv preboot "run pb1;run pb2;run pb3;run pb4"]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd setenv preboot "${preboot};run pb5;run pb6"
+AmlUsbBulkCmd[setenv preboot "${preboot};run pb5;run pb6"]
+[AmlUsbRom]Inf:bulkInReply success
+$ update bulkcmd saveenv
+AmlUsbBulkCmd[saveenv]
+[AmlUsbRom]Inf:bulkInReply success
+=== stage C (b11 dtb) 19:17:30
+$ update bulkcmd echo 12345
+AmlUsbBulkCmd[echo 12345]
+[AmlUsbRom]Inf:bulkInReply success
+$ update mwrite b11/dtb.img mem dtb normal
+file size is 0x16b25
+AmlUsbTplCmd = download mem dtb normal 0x16B25 rettemp = 1 buffer = download mem dtb normal 0x16B25
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x16b25B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition _aml_dtb b11/dtb.img
+file size is 0x16b25
+AmlUsbTplCmd = download store _aml_dtb normal 0x16B25 rettemp = 1 buffer = download store _aml_dtb normal 0x16B25
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x16b25B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition boot b11/boot.img normal
+file size is 0x1000000
+AmlUsbTplCmd = download store boot normal 0x1000000 rettemp = 1 buffer = download store boot normal 0x1000000
+AmlUsbReadStatus retusb = 1
+Downloading....
+[ 25%/    4MB]
+[ 50%/    8MB]
+[ 75%/   12MB]
+[100%/   16MB]
+[update]Cost time 2Sec            
+[update]Transfer size 0x1000000B(16MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition recovery b11/recovery.img normal
+file size is 0x1800000
+AmlUsbTplCmd = download store recovery normal 0x1800000 rettemp = 1 buffer = download store recovery normal 0x1800000
+AmlUsbReadStatus retusb = 1
+Downloading....
+[ 16%/    4MB]
+[ 32%/    7MB]
+[ 48%/   11MB]
+[ 64%/   15MB]
+[ 80%/   19MB]
+[ 96%/   23MB]
+[update]Cost time 2Sec            
+[update]Transfer size 0x1800000B(24MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success
+$ update partition misc unpacked/misc.PARTITION normal
+file size is 0x200
+AmlUsbTplCmd = download store misc normal 0x200 rettemp = 1 buffer = download store misc normal 0x200
+AmlUsbReadStatus retusb = 1
+Downloading....
+[update]Cost time 0Sec            
+[update]Transfer size 0x200B(0MB)
+AmlUsbBulkCmd[download get_status]
+[AmlUsbRom]Inf:bulkInReply success
+[update]mwrite success

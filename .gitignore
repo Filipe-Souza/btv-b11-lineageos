@@ -1,0 +1,8 @@
+# Tools, upstream downloads, build output and the private device backup.
+# local/backup holds partition dumps with accounts and device identifiers: never publish it.
+local/
+__pycache__/
+*.pyc
+# Built fix packages contain an adb public key.
+b11-fix.zip
+adb_keys
