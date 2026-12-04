@@ -7,6 +7,7 @@ tree changes, the build and flashing scripts, and a first-boot fix that make it 
 Everything here was done on **one unit** on 2026-12-03. Treat it as a field report with tooling, not
 a tested release.
 
+> [!CAUTION]
 > **Risk.** This replaces the bootloader and the partition layout. A wrong step leaves the box
 > unbootable until it is restored over USB. There is **no stock firmware for the B11 online** that
 > I could find, so your own backup is the only way back, and restoring it has **not been tested**.
